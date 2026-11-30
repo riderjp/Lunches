@@ -31,17 +31,16 @@ CREATE TABLE tblitems
 Name VARCHAR(20) NOT NULL, 
 Description VARCHAR(40) NOT NULL,  
 Category VARCHAR(20) NOT NULL,  
-Price DECIMAL(15,2) NOT NULL, 
+Price DECIMAL(15,2) NOT NULL); 
 ");
 $stmt->execute();
 echo("tblitems made<br>");
 $stmt = $conn->prepare("DROP TABLE IF EXISTS tblorders;
 CREATE TABLE tblorders
 (UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-Name VARCHAR(20) NOT NULL, 
-Description VARCHAR(40) NOT NULL,  
-Category VARCHAR(20) NOT NULL,  
-Price DECIMAL(15,2) NOT NULL, 
+UserID INT(4) NOT NULL, 
+Dateplaced DATETIME NOT NULL,  
+Status VARCHAR(20)); 
 ");
 $stmt->execute();
 echo("tblorders made<br>");
