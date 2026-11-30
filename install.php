@@ -24,7 +24,7 @@ Role TINYINT(1) NOT NULL,
 Username VARCHAR(20) NOT NULL);
 ");
 $stmt->execute();
-echo("tbluser made");
+echo("tblusers made<br>");
 $stmt = $conn->prepare("DROP TABLE IF EXISTS tblitems;
 CREATE TABLE tblitems
 (UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -34,5 +34,15 @@ Category VARCHAR(20) NOT NULL,
 Price DECIMAL(15,2) NOT NULL, 
 ");
 $stmt->execute();
-echo("tblitem made");
+echo("tblitems made<br>");
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblorders;
+CREATE TABLE tblorders
+(UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+Name VARCHAR(20) NOT NULL, 
+Description VARCHAR(40) NOT NULL,  
+Category VARCHAR(20) NOT NULL,  
+Price DECIMAL(15,2) NOT NULL, 
+");
+$stmt->execute();
+echo("tblorders made<br>");
 ?>
