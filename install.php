@@ -11,8 +11,8 @@ echo "Database created successfully<br>";
 $sql = "USE lunches";
 $conn->exec($sql);
 echo "Using database lunches<br>";
-$stmt = $conn->prepare("DROP TABLE IF EXISTS tblusers;
-CREATE TABLE tblusers
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tbluser;
+CREATE TABLE tbluser
 (UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 Forename VARCHAR(20) NOT NULL, 
 Surname VARCHAR(20) NOT NULL, 
@@ -24,24 +24,38 @@ Role TINYINT(1) NOT NULL,
 Username VARCHAR(20) NOT NULL);
 ");
 $stmt->execute();
-echo("tblusers made<br>");
-$stmt = $conn->prepare("DROP TABLE IF EXISTS tblitems;
-CREATE TABLE tblitems
-(UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+echo("tbluser made<br>");
+
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblitem;
+CREATE TABLE tblitem
+(ItemID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 Name VARCHAR(20) NOT NULL, 
 Description VARCHAR(40) NOT NULL,  
 Category VARCHAR(20) NOT NULL,  
 Price DECIMAL(15,2) NOT NULL); 
 ");
 $stmt->execute();
-echo("tblitems made<br>");
-$stmt = $conn->prepare("DROP TABLE IF EXISTS tblorders;
-CREATE TABLE tblorders
-(UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+echo("tblitem made<br>");
+
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblorder;
+CREATE TABLE tblorder
+(OrderID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 UserID INT(4) NOT NULL, 
 Dateplaced DATETIME NOT NULL,  
 Status VARCHAR(20)); 
 ");
 $stmt->execute();
-echo("tblorders made<br>");
+echo("tblorder made<br>");
+
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblbasket;
+CREATE TABLE tblbasket
+(OrderID INT(4) NOT NULL,
+ItemID INT(4) NOT NULL, 
+Quantity INT(4) DEFAULT 1,  
+PRIMARY KEY(OrdersID,ItemID)); 
+");
+$stmt->execute();
+echo("tblbasket made<br>");
+
+
 ?>
