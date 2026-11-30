@@ -29,12 +29,9 @@ $stmt = $conn->prepare("DROP TABLE IF EXISTS tblitems;
 CREATE TABLE tblitems
 (UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 Name VARCHAR(20) NOT NULL, 
-ID VARCHAR(20) NOT NULL, 
-Allergy VARCHAR(200) NOT NULL, 
+Description VARCHAR(40) NOT NULL,  
 Category VARCHAR(20) NOT NULL,  
-Balance DECIMAL(5,2) NOT NULL, 
-Role TINYINT(1) NOT NULL, 
-Username VARCHAR(20) NOT NULL);
+Price DECIMAL(15,2) NOT NULL, 
 ");
 $stmt->execute();
 echo("tblitem made");
