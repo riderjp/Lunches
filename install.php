@@ -11,7 +11,7 @@ echo "Database created successfully<br>";
 $sql = "USE lunches";
 $conn->exec($sql);
 echo "Using database lunches<br>";
-$stmt = $conn->prepare("DROP TABLE IF EXISTS tblusers; DROP TABLE IF EXISTS tbluser;
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tbluser;
 CREATE TABLE tbluser
 (UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 Forename VARCHAR(20) NOT NULL, 
@@ -26,16 +26,16 @@ Username VARCHAR(20) NOT NULL);
 $stmt->execute();
 echo("tbluser made<br>");
 
-$stmt = $conn->prepare("DROP TABLE IF EXISTS tblitems; DROP TABLE IF EXISTS tblitem;
-CREATE TABLE tblitem
-(ItemID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblfood;
+CREATE TABLE tblfood
+(FoodID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 Name VARCHAR(20) NOT NULL, 
 Description VARCHAR(40) NOT NULL,  
 Category VARCHAR(20) NOT NULL,  
 Price DECIMAL(15,2) NOT NULL); 
 ");
 $stmt->execute();
-echo("tblitem made<br>");
+echo("tblfood made<br>");
 
 $stmt = $conn->prepare("DROP TABLE IF EXISTS tblorder;
 CREATE TABLE tblorder
@@ -50,9 +50,9 @@ echo("tblorder made<br>");
 $stmt = $conn->prepare("DROP TABLE IF EXISTS tblbasket;
 CREATE TABLE tblbasket
 (OrderID INT(4) NOT NULL,
-ItemID INT(4) NOT NULL, 
+FoodID INT(4) NOT NULL, 
 Quantity INT(4) DEFAULT 1,  
-PRIMARY KEY(OrdersID,ItemID)); 
+PRIMARY KEY(OrderID,FoodID)); 
 ");
 $stmt->execute();
 echo("tblbasket made<br>");
