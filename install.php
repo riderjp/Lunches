@@ -11,7 +11,7 @@ echo "Database created successfully<br>";
 $sql = "USE lunches";
 $conn->exec($sql);
 echo "Using database lunches<br>";
-$stmt = $conn->prepare("DROP TABLE IF EXISTS tbluser;
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblusers; DROP TABLE IF EXISTS tbluser;
 CREATE TABLE tbluser
 (UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 Forename VARCHAR(20) NOT NULL, 
@@ -26,7 +26,7 @@ Username VARCHAR(20) NOT NULL);
 $stmt->execute();
 echo("tbluser made<br>");
 
-$stmt = $conn->prepare("DROP TABLE IF EXISTS tblitem;
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblitems; DROP TABLE IF EXISTS tblitem;
 CREATE TABLE tblitem
 (ItemID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 Name VARCHAR(20) NOT NULL, 
@@ -56,6 +56,4 @@ PRIMARY KEY(OrdersID,ItemID));
 ");
 $stmt->execute();
 echo("tblbasket made<br>");
-
-
 ?>
