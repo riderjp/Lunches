@@ -9,11 +9,11 @@
     <form action="addfood.php" method="post">
         Name: <input type="text" name="name"><br>
         Description: <input type="text" name="description"><br> 
-        Price: <input type="number" name="price"><br>
         Category:
-        <input type="radio" name="role" value="main" checked> Main
-        <input type="radio" name="role" value="side" checked> Side
-        <input type="radio" name="role" value="drink"> Drink<br>
+        <input type="radio" name="category" value="main" checked> Main
+        <input type="radio" name="category" value="side" checked> Side
+        <input type="radio" name="category" value="drink"> Drink<br>
+        Price: <input type="number" name="price"><br>
         <input type="submit" value="Add Food">
     </form>
 </body>
