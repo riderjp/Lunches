@@ -2,13 +2,14 @@
 $servername = "localhost";
 $username = "root";
 $password = "root";
-$dbname="Lunches"
-try{
-    $conn=new PDO("mysql:host=$servername", $username, $password);
+$dbname="Lunches";
+try
+{
+    $conn=new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     echo("connected ok");
 }
-catch (PDOExecption $e)
+catch (PDOException $e)
 {
     echo("Connection failed ".$e->getMessage()."<br>");
 }
