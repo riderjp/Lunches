@@ -1,6 +1,7 @@
 <?php
 include_once("connection.php");
 print_r($_POST);
+echo("<br>");
 #role=0 for students and 1 for kitchen
 if($_POST["role"]=="student"){
     $role=0;
@@ -8,8 +9,8 @@ if($_POST["role"]=="student"){
     $role=1;
 }; 
 $username=$_POST["surname"].".".$_POST["forename"][0];
-echo($role);
-echo($username);
+echo($role."<br>");
+echo($username."<br>");
 $stmt = $conn->prepare("INSERT INTO tblusers
 (UserID,Forename,Surname,Password,Year,House,Balance,Role,Username)
 VALUES

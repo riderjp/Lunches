@@ -24,18 +24,18 @@ Role TINYINT(1) NOT NULL,
 Username VARCHAR(20) NOT NULL); 
 ");
 $stmt->execute();
-echo("tbluser made<br>");
+echo("tblusers made<br>");
 
 $stmt= $conn->prepare("DROP TABLE IF EXISTS tblfood;
 CREATE TABLE tblfood
 (FoodID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 Name VARCHAR(40) NOT NULL,
 Description VARCHAR(200) NOT NULL,
-Category VARCHAR(20) NOT NULL,
-Price DECIMAL (15,2) NOT NULL);
+Category TINYINT(2) NOT NULL,
+Price DECIMAL (5,2) NOT NULL);
 ");
 $stmt->execute();
-echo("Food table made<br>");
+echo("tblfood made<br>");
 
 $stmt= $conn->prepare("DROP TABLE IF EXISTS tblorder;
 CREATE TABLE tblorder
@@ -45,7 +45,7 @@ Dateplaced DATETIME NOT NULL,
 Status VARCHAR(20));
 ");
 $stmt->execute();
-echo("Orders table made<br>");
+echo("tblorder made<br>");
 
 $stmt= $conn->prepare("DROP TABLE IF EXISTS tblbasket;
 CREATE TABLE tblbasket
@@ -55,6 +55,6 @@ Quantity INT(4) DEFAULT 1,
 PRIMARY KEY(OrderID,FoodID));
 ");
 $stmt->execute();
-echo("Basket table made<br>");
+echo("tblbasket made<br>");
 
 ?>

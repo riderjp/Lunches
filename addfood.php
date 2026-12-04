@@ -1,12 +1,21 @@
 <?php
 include_once("connection.php");
 print_r($_POST);
-$code=$_POST["name"].".".$_POST["category"];
-echo($code);
-$stmt = $conn->prepare("INSERT INTO tblusers
-(Name,Description,Price,Category,Code)
+echo("<br>");
+if($_POST["category"]=="main"){
+    $category=0;
+}elseif($_POST["category"]=="side"){
+    $category=1
+}else{
+    $category=2;
+}; 
+$code=$_POST["name"].".".$_POST["description"][0];
+echo($category."<br>");
+echo($code."<br>");
+$stmt = $conn->prepare("INSERT INTO tblfood
+(FoodID,Name,Description,Price,Category,Code)
 VALUES
-(name,:description,:price,:category,:code);
+(:name,:description,:price,:category,:code);
 ");
 $stmt->bindParam(":name",$_POST["name"]);
 $stmt->bindParam(":description",$_POST["description"]);
