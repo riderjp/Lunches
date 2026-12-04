@@ -5,7 +5,7 @@
 </head>
 
 <body>
-    <h1>Add Food</h1>
+    <h1>Add User</h1>
     <form action="adduser.php" method="post">
         Forename: <input type="text" name="forename"><br>
         Surname: <input type="text" name="surname"><br> 

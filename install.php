@@ -5,12 +5,12 @@ $password = "root";
 
 $conn=new PDO("mysql:host=$servername", $username, $password);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$sql = "CREATE DATABASE IF NOT EXISTS lunchesc126";
+$sql = "CREATE DATABASE IF NOT EXISTS lunches";
 $conn->exec($sql);
 echo "Database created successfully<br>";
-$sql = "USE lunchesc126";
+$sql = "USE lunches";
 $conn->exec($sql);
-echo "Using database lunchesc126<br>";
+echo "Using database lunches<br>";
 $stmt = $conn->prepare("DROP TABLE IF EXISTS tblusers;
 CREATE TABLE tblusers
 (UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
