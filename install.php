@@ -26,6 +26,14 @@ Username VARCHAR(20) NOT NULL);
 $stmt->execute();
 echo("tblusers made<br>");
 
+$stmt = $conn->prepare("INSERT INTO tblusers
+(UserID,Forename,Surname,Password,Year,House,Balance,Role,Username)
+VALUES
+(NULL,'Orlando','Bowers','regyreg',12,'Laxton',500,0,'Bowers.O');
+(NULL,'Clara','Phillips','jegpharg',12,'Wyatt',500,0,'Phillips.C');
+(NULL,'Johnny','Rider','hgieurgh',12,'Sidney',500,0,'Rider.J');
+");
+
 $stmt= $conn->prepare("DROP TABLE IF EXISTS tblfood;
 CREATE TABLE tblfood
 (FoodID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -36,6 +44,15 @@ Price DECIMAL (5,2) NOT NULL);
 ");
 $stmt->execute();
 echo("tblfood made<br>");
+
+$stmt = $conn->prepare("INSERT INTO tblfood
+(FoodID, Name, Description, Category, Price)
+VALUES
+(NULL, 'Pizza', 'Edible', 0, 5);
+(NULL, 'Pineapple', 'Edible', 1, 2);
+(NULL, 'Water', 'Edible', 2, 1);
+");
+$stmt->execute();
 
 $stmt= $conn->prepare("DROP TABLE IF EXISTS tblorder;
 CREATE TABLE tblorder
