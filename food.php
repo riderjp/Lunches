@@ -11,7 +11,7 @@
         Description: <input type="text" name="description"><br> 
         Category:
         <input type="radio" name="category" value="main" checked> Main
-        <input type="radio" name="category" value="side" checked> Side
+        <input type="radio" name="category" value="side" > Side
         <input type="radio" name="category" value="drink"> Drink<br>
         Price: <input type="number" name="price"><br>
         <input type="submit" value="Add Food">

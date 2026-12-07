@@ -11,16 +11,15 @@ if($_POST["category"]=="main"){
 }; 
 $code=$_POST["name"].".".$_POST["category"];
 echo($category."<br>");
-echo($code."<br>");
 $stmt = $conn->prepare("INSERT INTO tblfood
-(FoodID,Name,Description,Price,Category,Code)
+(FoodID, Name, Description, Category, Price)
 VALUES
-(NULL,:name,:description,:price,:category,:code);
+(NULL, :name, :description, :category, :price);
 ");
 $stmt->bindParam(":name",$_POST["name"]);
 $stmt->bindParam(":description",$_POST["description"]);
+$stmt->bindParam(":category",$category);  
 $stmt->bindParam(":price",$_POST["price"]);
-$stmt->bindParam(":category",$_POST["category"]);
-$stmt->bindParam(":code",$code);    
 $stmt->execute();
+echo("R");
 ?>
